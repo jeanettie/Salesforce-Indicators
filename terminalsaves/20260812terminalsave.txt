@@ -1,0 +1,201 @@
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ sf org list
+┌────┬─────────┬────────────────────────────┬─────────────────────────────────────────────┬────────────────────┬───────────┬────────────┐
+│    │ Type    │ Alias                      │ Username                                    │ Org Id             │ Status    │ Expires    │
+├────┼─────────┼────────────────────────────┼─────────────────────────────────────────────┼────────────────────┼───────────┼────────────┤
+│ 🌳 │ DevHub  │ sfindicators               │ jeanettienicole.c8b2af8341b9@agentforce.com │ 00DgL00000aAHUIUA4 │ Connected │            │
+│    │ DevHub  │ trailheadorg               │ jeanettienicole@creative-narwhal-gxtaa1.com │ 00Dak000018qrpVEAQ │ Connected │            │
+│    │         │ vscodeOrg                  │ jeanettienicole@wise-panda-pgsoxk.com       │ 00Dfj00000agCsrEAE │ Connected │            │
+│    │ Scratch │ Salesforce-Indicators__dev │ test-trnnkbrzmuue@example.com               │ 00DAq00000Gr2VYMAZ │ Active    │ 2026-09-10 │
+│    │ Scratch │ scratchOrg                 │ test-kdhsmqmy0xra@example.com               │ 00DE200000WbKobMAF │ Active    │ 2026-08-18 │
+│    │ Scratch │                            │ test-cctnujkuooom@example.com               │ 00DAw00000G0wVpMAJ │ Active    │ 2026-09-10 │
+│    │ Scratch │                            │ test-q3e3e4zx0lho@example.com               │ 00DAs00000xTp6nMAC │ Active    │ 2026-09-10 │
+└────┴─────────┴────────────────────────────┴─────────────────────────────────────────────┴────────────────────┴───────────┴────────────┘
+
+
+Legend:  🌳=Default DevHub, 🍁=Default Org      Use --all to see expired and deleted scratch orgs
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org browser sfindicators
+Error: Org with name 'sfindicators' does not exist.
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org browser jeanettienicole.c8b2af8341b9@agentforce.com
+Error: Org with name 'jeanettienicole.c8b2af8341b9@agentforce.com' does not exist.
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org browser scratch
+Error: Org with name 'scratch' does not exist.
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org default sfindicators
+Error: Org with name 'sfindicators' does not exist.
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org brownser dev
+Error: No such command 'brownser'. Did you mean 'browser'?
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org browser dev
+[08/12/26 13:59:54] Getting org info from Salesforce CLI for test-trnnkbrzmuue@example.com                                                   
+Error: Expired session for 
+https://efficiency-ability-6583-dev-ed.scratch.my.salesforce.com/services/data/v67.0/sobjects/Organization/%5BREDACTED%5D%20Use%20'sf%20org%2
+0auth%20show-access-token'%20to%20view. Response content: [{'message': 'INVALID_AUTH_HEADER', 'errorCode': 'INVALID_AUTH_HEADER'}]
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ export SF_TEMP_SHOW_SECRETS=true
+cci flow run cci org --dev org
+Error: No such option '--dev'. Did you mean '--debug'?
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci flow run cci dev_org --org dev 
+Error: Got unexpected extra argument (dev_org)
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci flow run cci --org dev 
+
+Error: Flow not found: cci
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ export SF_TEMP_SHOW_SECRETS=true
+cci flow run cci --org dev
+
+Error: Flow not found: cci
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ sfdx force:org:open
+Error (NoDefaultEnvError): No default environment found. Use -o or --target-org to specify an environment.
+
+
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org list
+                                      Scratch Orgs                                                                                           
+                                                                                                                                             
+  Default   Name      Days   Expired   Config    Domain                                                                                      
+ ───────────────────────────────────────────────────────────────────────────────────────                                                     
+            beta      1                beta                                                                                                  
+            demo      15               demo                                                                                                  
+            dev       1/30             dev       efficiency-ability-6583-dev-ed.scratch                                                      
+            feature   1                feature                                                                                               
+            qa        7                qa                                                                                                    
+            release   1                release                                                                                               
+                                                                                                                                             
+                                                Connected Orgs                                                                               
+                                                                                                                                             
+  Default   Name                                    Username                                      Expires                                    
+ ────────────────────────────────────────────────────────────────────────────────────────────────────────────                                
+            jeanettienicole@wise-panda-pgsoxk.com   jeanettienicole.c8b2af8341b9@agentforce.com   Persistent                                 
+                                                                                                                                             
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ sfdx force:org:list
+┌────┬─────────┬────────────────────────────┬─────────────────────────────────────────────┬────────────────────┬───────────┬────────────┐
+│    │ Type    │ Alias                      │ Username                                    │ Org Id             │ Status    │ Expires    │
+├────┼─────────┼────────────────────────────┼─────────────────────────────────────────────┼────────────────────┼───────────┼────────────┤
+│ 🌳 │ DevHub  │ sfindicators               │ jeanettienicole.c8b2af8341b9@agentforce.com │ 00DgL00000aAHUIUA4 │ Connected │            │
+│    │ DevHub  │ trailheadorg               │ jeanettienicole@creative-narwhal-gxtaa1.com │ 00Dak000018qrpVEAQ │ Connected │            │
+│    │         │ vscodeOrg                  │ jeanettienicole@wise-panda-pgsoxk.com       │ 00Dfj00000agCsrEAE │ Connected │            │
+│    │ Scratch │ Salesforce-Indicators__dev │ test-trnnkbrzmuue@example.com               │ 00DAq00000Gr2VYMAZ │ Active    │ 2026-09-10 │
+│    │ Scratch │ scratchOrg                 │ test-kdhsmqmy0xra@example.com               │ 00DE200000WbKobMAF │ Active    │ 2026-08-18 │
+│    │ Scratch │                            │ test-cctnujkuooom@example.com               │ 00DAw00000G0wVpMAJ │ Active    │ 2026-09-10 │
+│    │ Scratch │                            │ test-q3e3e4zx0lho@example.com               │ 00DAs00000xTp6nMAC │ Active    │ 2026-09-10 │
+└────┴─────────┴────────────────────────────┴─────────────────────────────────────────────┴────────────────────┴───────────┴────────────┘
+
+
+Legend:  🌳=Default DevHub, 🍁=Default Org      Use --all to see expired and deleted scratch orgs
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org browser dev
+[08/12/26 14:13:02] Getting org info from Salesforce CLI for test-trnnkbrzmuue@example.com                                                   
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ cci org list
+                                      Scratch Orgs                                                                                           
+                                                                                                                                             
+  Default   Name      Days   Expired   Config    Domain                                                                                      
+ ───────────────────────────────────────────────────────────────────────────────────────                                                     
+            beta      1                beta                                                                                                  
+            demo      15               demo                                                                                                  
+            dev       1/30             dev       efficiency-ability-6583-dev-ed.scratch                                                      
+            feature   1                feature                                                                                               
+            qa        7                qa                                                                                                    
+            release   1                release                                                                                               
+                                                                                                                                             
+                                                Connected Orgs                                                                               
+                                                                                                                                             
+  Default   Name                                    Username                                      Expires                                    
+ ────────────────────────────────────────────────────────────────────────────────────────────────────────────                                
+            jeanettienicole@wise-panda-pgsoxk.com   jeanettienicole.c8b2af8341b9@agentforce.com   Persistent                                 
+                                                                                                                                             
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ sfdx force:org:list
+┌────┬─────────┬────────────────────────────┬─────────────────────────────────────────────┬────────────────────┬───────────┬────────────┐
+│    │ Type    │ Alias                      │ Username                                    │ Org Id             │ Status    │ Expires    │
+├────┼─────────┼────────────────────────────┼─────────────────────────────────────────────┼────────────────────┼───────────┼────────────┤
+│ 🌳 │ DevHub  │ sfindicators               │ jeanettienicole.c8b2af8341b9@agentforce.com │ 00DgL00000aAHUIUA4 │ Connected │            │
+│    │ DevHub  │ trailheadorg               │ jeanettienicole@creative-narwhal-gxtaa1.com │ 00Dak000018qrpVEAQ │ Connected │            │
+│    │         │ vscodeOrg                  │ jeanettienicole@wise-panda-pgsoxk.com       │ 00Dfj00000agCsrEAE │ Connected │            │
+│    │ Scratch │ Salesforce-Indicators__dev │ test-trnnkbrzmuue@example.com               │ 00DAq00000Gr2VYMAZ │ Active    │ 2026-09-10 │
+│    │ Scratch │ scratchOrg                 │ test-kdhsmqmy0xra@example.com               │ 00DE200000WbKobMAF │ Active    │ 2026-08-18 │
+│    │ Scratch │                            │ test-cctnujkuooom@example.com               │ 00DAw00000G0wVpMAJ │ Active    │ 2026-09-10 │
+│    │ Scratch │                            │ test-q3e3e4zx0lho@example.com               │ 00DAs00000xTp6nMAC │ Active    │ 2026-09-10 │
+└────┴─────────┴────────────────────────────┴─────────────────────────────────────────────┴────────────────────┴───────────┴────────────┘
+
+
+Legend:  🌳=Default DevHub, 🍁=Default Org      Use --all to see expired and deleted scratch orgs
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (main)
+$ gh repo clone SFDO-Community/Salesforce-Indicators
+bash: gh: command not found
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (issue01)
+$ cci task run deploy --path force-app/main/default
+
+Error: This task requires a salesforce org. Use org default <name> to set a default org or pass the org name with the --org option
+Run this command for more information about debugging errors: cci error --help
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (feature/staging-claude)
+$ cci task run deploy --path force-app/main/default --org dev
+[08/12/26 14:37:43] Getting org info from Salesforce CLI for test-trnnkbrzmuue@example.com                                                   
+[08/12/26 14:37:50] Beginning task: Deploy                                                                                                   
+                    As user: test-trnnkbrzmuue@example.com                                                                                   
+                    In org: 00DAq00000Gr2VY                                                                                                  
+                                                                                                                                             
+                    Converting from SFDX to MDAPI format.                                                                                    
+[08/12/26 14:37:56] Stripping namespace tokens from metadata for unmanaged deployment                                                        
+                      lwc/indicatorBundle/indicatorBundle.js-meta.xml: Replaced %%%NAMESPACE_DOT%%% with ""                                  
+                    Cleaning meta.xml files of packageVersion elements for deploy                                                            
+                    Payload size: 226728 bytes                                                                                               
+                    Pending                                                                                                                  
+[08/12/26 14:37:57] [Pending]: next check in 1 seconds                                                                                       
+[08/12/26 14:37:59] [InProgress]: Processing Type: LightningComponentBundle                                                                  
+[08/12/26 14:38:00] [InProgress]: Processing Type: CustomObject                                                                              
+[08/12/26 14:38:01] [InProgress]: Processing Type: CustomObject                                                                              
+[08/12/26 14:38:02] [InProgress]: Processing Type: CustomObject                                                                              
+[08/12/26 14:38:04] [InProgress]: Processing Type: Layout                                                                                    
+[08/12/26 14:38:05] [InProgress]: Processing Type: FlexiPage                                                                                 
+[08/12/26 14:38:06] [InProgress]: Processing Type: ApexClass                                                                                 
+[08/12/26 14:38:08] [InProgress]: Processing Type: PermissionSet                                                                             
+[08/12/26 14:38:09] [InProgress]: Processing Type: PermissionSet                                                                             
+[08/12/26 14:38:10] [InProgress]: Processing Type: PermissionSet                                                                             
+[08/12/26 14:38:11] [InProgress]: Processing Type: PermissionSet                                                                             
+[08/12/26 14:38:13] [InProgress]: next check in 1 seconds                                                                                    
+[08/12/26 14:38:14] [Done]                                                                                                                   
+[08/12/26 14:38:15] [Success]: Succeeded                                                                                                     
+
+
+jeane@Pogo MINGW64 ~/Desktop/Salesforce-Indicators (feature/staging-claude)
+$ 
